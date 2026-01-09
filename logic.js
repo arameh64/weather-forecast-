@@ -1,0 +1,129 @@
+async function main()
+{
+    for (let i = 2; i < process.argv.length; i++)
+    {
+        const raw = process.argv[i]
+        const input = raw.toLowerCase()
+
+        if (!cities[input])
+        {
+            console.log("City not found:", raw)
+            continue
+        }
+
+        const [lat, lon] = cities[input]
+
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true&hourly=temperature_2m,relative_humidity_2m`
+
+        try
+        {
+            const res = await fetch(url)
+            const data = await res.json()
+
+            if (!data.current_weather)
+            {
+                console.log("No weather data for:", raw)
+                continue
+            }
+            
+            const temps = data.hourly.temperature_2m
+            const humidity = data.hourly.relative_humidity_2m
+            const times = data.hourly.time
+            
+            
+            let maxTemp = temps[0]
+            let minTemp = temps[0]
+            let sumTemp = 0
+                    
+            let maxH = humidity[0]
+            let maxHI = 0
+                    
+            for (let j = 0; j < 24; j++)
+            {
+                const t = temps[j]
+                const h = humidity[j]
+            
+                if (t > maxTemp) maxTemp = t
+                if (t < minTemp) minTemp = t
+            
+                sumTemp += t
+            
+                if (h > maxH)
+                {
+                    maxH = h
+                    maxHI = j
+                }
+            }
+
+            const avgTemp = (sumTemp / 24).toFixed(1)
+
+console.log("Summary (next 24h):")
+console.log(`  Max temp: ${maxTemp}°C`)
+console.log(`  Min temp: ${minTemp}°C`)
+console.log(`  Avg temp: ${avgTemp}°C`)
+console.log(`  Most humid: ${maxH}% at ${times[maxHI]}`)
+  
+}
+        catch (err)
+        {
+            console.log("Failed to fetch weather for:", input)
+            console.log(err.message, "\n")
+        }
+    }
+}
+
+const weatherMap = {
+    0: "Clear sky",
+    1: "Mainly clear",
+    2: "Partly cloudy",
+    3: "Overcast",
+    45: "Fog",
+    48: "Depositing rime fog",
+    51: "Light drizzle",
+    53: "Moderate drizzle",
+    55: "Dense drizzle",
+    56: "Light freezing drizzle",
+    57: "Dense freezing drizzle",
+    61: "Slight rain",
+    63: "Moderate rain",
+    65: "Heavy rain",
+    66: "Light freezing rain",
+    67: "Heavy freezing rain",
+    71: "Slight snow fall",
+    73: "Moderate snow fall",
+    75: "Heavy snow fall",
+    77: "Snow grains",
+    80: "Slight rain showers",
+    81: "Moderate rain showers",
+    82: "Violent rain showers",
+    85: "Slight snow showers",
+    86: "Heavy snow showers",
+    95: "Thunderstorm",
+    96: "Thunderstorm with slight hail",
+    99: "Thunderstorm with heavy hail"
+}
+
+const cities = {
+    yerevan: [40.1872, 44.5152],
+    tbilisi: [41.7151, 44.8271],
+    batumi: [41.6168, 41.6367],
+    tehran: [35.6892, 51.3890],
+    moscow: [55.7558, 37.6173],
+    sochi: [43.6028, 39.7342],
+    krasnodar: [45.0355, 38.9753],
+    istanbul: [41.0082, 28.9784],
+    ankara: [39.9334, 32.8597],
+    dubai: [25.2048, 55.2708],
+    doha: [25.2854, 51.5310],
+    athens: [37.9838, 23.7275],
+    rome: [41.9028, 12.4964],
+    milan: [45.4642, 9.1900],
+    paris: [48.8566, 2.3522],
+    berlin: [52.5200, 13.4050],
+    vienna: [48.2082, 16.3738],
+    prague: [50.0755, 14.4378],
+    madrid: [40.4168, -3.7038],
+    london: [51.5074, -0.1278]
+}
+
+main()
