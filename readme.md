@@ -55,7 +55,9 @@ From the project root:
 ```bash
 ./download.sh
 
----
+
+chmod +x download.sh
+./download.sh
 
 ```
 
