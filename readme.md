@@ -57,13 +57,18 @@ From the project root:
 
 ---
 
+```
+
 ## Windows setup
 
 For Windows users, a PowerShell setup script is included.
 
 From the project root, open PowerShell and run:
 
-```powershell
+``` powershell
+
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+
 .\setup.ps1
-     
+
+```
