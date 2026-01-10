@@ -45,7 +45,8 @@ Output is formatted for readability and quick inspection.
 
 ---
 
-## Setup (Using download.sh)
+## Linux/mac setup
+
 
 The project includes a setup script to install all required dependencies.
 
@@ -54,7 +55,9 @@ From the project root:
 ```bash
 ./download.sh
 
-## Windows Setup
+---
+
+## Windows setup
 
 For Windows users, a PowerShell setup script is included.
 
