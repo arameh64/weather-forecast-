@@ -54,4 +54,13 @@ From the project root:
 ```bash
 ./download.sh
 
+## Windows Setup
+
+For Windows users, a PowerShell setup script is included.
+
+From the project root, open PowerShell and run:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\setup.ps1
      
